@@ -11,7 +11,7 @@ const initialBlock = () => ({
 describe('前のゲーム情報のリセット処理、および、リクエスト返り値の追加テスト', () => {  
   it('座標をリセットできる。', async () => {  
     // Given  
-    const positions = [{ x: 1, y: 2 }, { x: 3, y: -1 }];
+    const positions = [{ x: 1, y: 1 }, { x: -1, y: -1 }];
 
     // When
     let lastBody;
