@@ -1,12 +1,12 @@
 # 当ファイルは暫定的に準備したもので、一定期間経過後、削除される恐れがあるのでご注意ください。
-
+```
 const chai = require('chai');
 const app = require('../../../../routes/app.js');
 
 const initialBlock = () => ({
   x: 0,
   y: 0,
-});
+});  
 
 describe('前のゲーム情報のリセット処理、および、リクエスト返り値の追加テスト', () => {  
   it('座標をリセットできる。', async () => {  
@@ -152,5 +152,6 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
 
     expect(lastBody).toHaveLength(matchers.length + 1);
     expect(lastBody).toEqual(expect.arrayContaining([initialBlock(), ...matchers]));
-  });  
+  });
 });
+```

@@ -1,5 +1,5 @@
 # 当ファイルは暫定的に準備したもので、一定期間経過後、削除される恐れがあるのでご注意ください。
-
+```
 const bomMap = require('../../../../models/yourdirectory/bomMap.js');
 
 const directions = [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]];
@@ -22,3 +22,4 @@ describe('爆弾マップのテスト', () => {
     expect(bomReturn).toBe(bomCount);
   });  
 });
+```
