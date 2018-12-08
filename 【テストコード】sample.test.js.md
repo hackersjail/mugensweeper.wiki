@@ -1,4 +1,4 @@
-# 当ファイルは暫定的に準備したものなので、一定期間経過後、削除される恐れがあるのでご注意ください。
+# 当ファイルは暫定的に準備したもので、一定期間経過後、削除される恐れがあるのでご注意ください。
 
 const chai = require('chai');
 const app = require('../../../../routes/app.js');
@@ -8,9 +8,9 @@ const initialBlock = () => ({
   y: 0,
 });
 
-describe('前のゲーム情報のリセット処理、および、リクエスト返り値の追加テスト', () => {
-  it('座標をリセットできる。', async () => {
-    // Given
+describe('前のゲーム情報のリセット処理、および、リクエスト返り値の追加テスト', () => {  
+  it('座標をリセットできる。', async () => {  
+    // Given  
     const positions = [{ x: 1, y: 2 }, { x: 3, y: -1 }];
 
     // When
@@ -31,7 +31,7 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
     expect(body).toEqual(expect.arrayContaining([initialBlock()]));
   });
 
-  it('ランダムに複数Postした座標が返り値に追加される', async () => {
+  it('ランダムに複数Postした座標が返り値に追加される', async () => {  
     // 前のテストのBlockをサーバーから消しておく
     await chai.request(app).delete('/dev/yourdirectoryname/block');
 
@@ -67,7 +67,7 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
     expect(lastBody).toEqual(expect.arrayContaining([initialBlock(), ...positions]));
   });
 
-  it('同じ座標にはpostしても登録されない', async () => {
+  it('同じ座標にはpostしても登録されない', async () => {  
     // 前のテストのBlockをサーバーから消しておく
     await chai.request(app).delete('/dev/yourdirectoryname/block');
 
@@ -95,7 +95,7 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
     expect(lastBody).toEqual(expect.arrayContaining([initialBlock(), ...positions2]));
   });
 
-  it('周囲の八方向のみ開ける', async () => {
+  it('周囲の八方向のみ開ける', async () => {  
     // 前のテストのBlockをサーバーから消しておく
     await chai.request(app).delete('/dev/yourdirectory/block');
 
@@ -120,4 +120,37 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
     expect(lastBody).toHaveLength(matchers.length + 1);
     expect(lastBody).toEqual(expect.arrayContaining([initialBlock(), ...matchers]));
   });
+
+  it('周囲の八方向のみ開ける(Given記述抽象化バージョン)', async () => {  
+    // 前のテストのBlockをサーバーから消しておく
+    await chai.request(app).delete('/dev/miyamoto/block');
+
+    // 1: Given
+    // prettier-ignore
+    const positions = array2Positions([
+      5,0,0,0,3,
+      0,0,0,0,0,
+      2,0,0,0,0,
+      1,0,0,0,0,
+      0,0,0,0,4,
+    ]);
+
+    // 2: When
+    let lastBody;
+    for (let i = 0; i < positions.length; i += 1) {
+      const { body } = await chai
+        .request(app)
+        .post('/dev/miyamoto/block')
+        .set('content-type', 'application/x-www-form-urlencoded')
+        .send(positions[i]);
+      lastBody = body;
+    }
+
+    // 3: Then
+    // 開いている場所の周囲八方向のみ登録
+    const matchers = [{ x: 0, y: 1 }, { x: 0, y: 2 }];
+
+    expect(lastBody).toHaveLength(matchers.length + 1);
+    expect(lastBody).toEqual(expect.arrayContaining([initialBlock(), ...matchers]));
+  });  
 });
