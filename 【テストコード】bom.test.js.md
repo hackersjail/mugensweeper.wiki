@@ -2,7 +2,7 @@
 ```
 const bomMap = require('../../../../models/yourdirectory/bomMap.js');
 
-const directions = [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]];
+const directions = [[0, 1], [0, -1], [-1, 0], [1, 0], [1, 1], [1, -1], [-1, -1], [-1, 1]];
 
 describe('爆弾マップのテスト', () => {  
   it('原点の周囲の爆弾マップが返ってくる', () => {  
