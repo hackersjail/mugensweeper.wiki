@@ -18,12 +18,12 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
     for (let i = 0; i < positions.length; i += 1) {
       const { body } = await chai
         .request(app)
-        .post('/dev/yourdirectoryname/block')
+        .post('/dev/yourdirectory/block')
         .set('content-type', 'application/x-www-form-urlencoded')
         .send(positions[i]);
       lastBody = body;
     }
-    const { body } = await chai.request(app).delete('/dev/yourdirectoryname/block');
+    const { body } = await chai.request(app).delete('/dev/yourdirectory/block');
 
     // Then
     expect(lastBody).toHaveLength(positions.length + 1);
@@ -33,7 +33,7 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
 
   it('ランダムに複数Postした座標が返り値に追加される', async () => {  
     // 前のテストのBlockをサーバーから消しておく
-    await chai.request(app).delete('/dev/yourdirectoryname/block');
+    await chai.request(app).delete('/dev/yourdirectory/block');
 
     // Given
     const positions = [];
@@ -56,7 +56,7 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
     for (let i = 0; i < positions.length; i += 1) {
       const { body } = await chai
         .request(app)
-        .post('/dev/yourdirectoryname/block')
+        .post('/dev/yourdirectory/block')
         .set('content-type', 'application/x-www-form-urlencoded')
         .send(positions[i]);
       lastBody = body;
@@ -69,7 +69,7 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
 
   it('同じ座標にはpostしても登録されない', async () => {  
     // 前のテストのBlockをサーバーから消しておく
-    await chai.request(app).delete('/dev/yourdirectoryname/block');
+    await chai.request(app).delete('/dev/yourdirectory/block');
 
     // Given
     const positions = [{ x: 1, y: 2 }, { x: 1, y: 2 }];
@@ -79,7 +79,7 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
     for (let i = 0; i < positions.length; i += 1) {
       const { body } = await chai
         .request(app)
-        .post('/dev/yourdirectoryname/block')
+        .post('/dev/yourdirectory/block')
         .set('content-type', 'application/x-www-form-urlencoded')
         .send(positions[i]);
       lastBody = body;
@@ -123,7 +123,7 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
 
   it('周囲の八方向のみ開ける(Given記述抽象化バージョン)', async () => {  
     // 前のテストのBlockをサーバーから消しておく
-    await chai.request(app).delete('/dev/miyamoto/block');
+    await chai.request(app).delete('/dev/yourdirectory/block');
 
     // 1: Given
     // prettier-ignore
@@ -140,7 +140,7 @@ describe('前のゲーム情報のリセット処理、および、リクエス�
     for (let i = 0; i < positions.length; i += 1) {
       const { body } = await chai
         .request(app)
-        .post('/dev/miyamoto/block')
+        .post('/dev/yourdirectory/block')
         .set('content-type', 'application/x-www-form-urlencoded')
         .send(positions[i]);
       lastBody = body;
