@@ -7,3 +7,5 @@
 [課題一覧](https://github.com/hackersjail/mugensweeper/wiki/%E8%AA%B2%E9%A1%8C%E4%B8%80%E8%A6%A7)
 
 [プルリク送信時のルール](https://github.com/hackersjail/mugensweeper/wiki/%E3%83%97%E3%83%AB%E3%83%AA%E3%82%AF%E9%80%81%E4%BF%A1%E6%99%82%E3%81%AE%E3%83%AB%E3%83%BC%E3%83%AB)
+
+[[テスト]]
