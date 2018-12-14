@@ -1,1 +1,1 @@
-Welcome to the mugensweeper wiki!
+[【テストコード】bom.test.js](https://github.com/hackersjail/mugensweeper/wiki/%E3%80%90%E3%83%86%E3%82%B9%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E3%80%91bom.test.js)
